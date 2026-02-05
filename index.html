@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>End of Day</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Landing -->
+    <section id="landing" class="active">
+      <h1>How are you today, Gargi?</h1>
+      <p class="subtext">Before the day fades away,<br>let’s gently log it.</p>
+      <button onclick="nextSection('q1')">Start</button>
+    </section>
+
+    <!-- Question 1 -->
+    <section id="q1">
+      <h2>How was your day?</h2>
+      <div class="options">
+        <button onclick="selectAnswer(this,'day','Good')">😊 Good</button>
+        <button onclick="selectAnswer(this,'day','Exhausting')">😮‍💨 Exhausting</button>
+        <button onclick="selectAnswer(this,'day','Okay')">😐 Just okay</button>
+        <button onclick="selectAnswer(this,'day','Draining')">😤 Draining</button>
+      </div>
+      <button class="next" onclick="nextSection('q2')">Next</button>
+    </section>
+
+    <!-- Question 2 -->
+    <section id="q2">
+      <h2>What took most of your energy?</h2>
+      <div class="options">
+        <button onclick="selectAnswer(this,'energy','Meetings')">Meetings</button>
+        <button onclick="selectAnswer(this,'energy','Deadlines')">Deadlines</button>
+        <button onclick="selectAnswer(this,'energy','People')">People</button>
+        <button onclick="selectAnswer(this,'energy','Thinking')">Thinking</button>
+        <button onclick="selectAnswer(this,'energy','Everything')">Everything</button>
+      </div>
+      <button class="next" onclick="nextSection('q3')">Next</button>
+    </section>
+
+    <!-- Question 3 -->
+    <section id="q3">
+      <h2>How do you feel right now?</h2>
+      <div class="options">
+        <button onclick="selectAnswer(this,'feel','Calm')">Calm</button>
+        <button onclick="selectAnswer(this,'feel','Tired')">Tired</button>
+        <button onclick="selectAnswer(this,'feel','Proud')">Proud</button>
+        <button onclick="selectAnswer(this,'feel','Low')">Low</button>
+        <button onclick="selectAnswer(this,'feel','Need comfort')">Need comfort</button>
+      </div>
+      <button class="next" onclick="nextSection('q4')">Next</button>
+    </section>
+
+    <!-- Question 4 -->
+    <section id="q4">
+      <h2>One small win today?</h2>
+      <div class="options">
+        <button onclick="selectAnswer(this,'win','Finished work')">Finished work</button>
+        <button onclick="selectAnswer(this,'win','Learned something')">Learned something</button>
+        <button onclick="selectAnswer(this,'win','Held it together')">Held it together</button>
+        <button onclick="selectAnswer(this,'win','Just survived')">Just survived</button>
+        <button onclick="selectAnswer(this,'win','Showed up')">Showed up</button>
+      </div>
+      <button class="next" onclick="nextSection('privacy')">Continue</button>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy">
+      <h2>This log is yours, Gargi.</h2>
+      <p class="subtext">Only if you want to.</p>
+      <button onclick="shareLog()">💛 Share with Pankaj today</button>
+      <button class="secondary" onclick="finish()">🔒 Keep it private</button>
+    </section>
+
+    <!-- Final -->
+    <section id="final">
+      <h2>That’s enough for today.</h2>
+      <p class="subtext">Take care, Gargi 🤍</p>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+
+<script>
+  (function(){
+    emailjs.init("8OwjyCZyTA7r2NjuM");
+  })();
+</script>
+
+<script src="script.js"></script>
